@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T06:15:29.898939+00:00",
+  "updatedAt": "2026-12-04T07:33:52.341650+00:00",
   "records": [
     {
       "date": "2026-11-07",
@@ -2070,6 +2070,16 @@
       "amount": 17379.09,
       "runErrors": 0,
       "mailCount": 5
+    },
+    {
+      "date": "2026-12-04",
+      "package": "EDI810",
+      "kind": "SUCCESS",
+      "successCount": 201,
+      "errorCount": 219,
+      "amount": 0,
+      "runErrors": 0,
+      "mailCount": 1
     }
   ]
 }
