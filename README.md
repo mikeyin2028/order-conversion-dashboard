@@ -1,26 +1,29 @@
 # 订单转换运营看板
 
-## 项目结构
+本项目用邮件通知统计订单导入、EDI 810/856 处理和程序包运行结果。项目分成本机管理端和 GitHub Pages 公开看板：本机读取邮箱，发布汇总数据；访问者只读公开页面，不需要连接邮箱。
 
-- `index.html`：本机管理页面，可连接网易企业邮箱并扫描通知邮件。
-- `server.py`：只在本机运行的扫描服务。邮箱授权码通过表单临时提交，不写入项目文件。
-- `data/dashboard.json`：本机扫描数据集，已加入 Git 忽略规则，不应上传。
-- `docs/`：GitHub Pages 静态托管页面与公开数据集。
+## 当前结构
 
-## 本机运行
+- `index.html`：本机管理页面。
+- `server.py`：本机 Web 服务、IMAP 扫描、本地存档和 GitHub 汇总发布。
+- `data/dashboard.json`：本机邮件解析记录，Git 忽略，不上传。
+- `docs/index.html`：GitHub Pages 看板。
+- `docs/data/dashboard.json`：公开页面读取的按日期、Package 和状态汇总的数据。
+- [DASHBOARD_DEMO_GUIDE.md](DASHBOARD_DEMO_GUIDE.md)：项目流程、GitHub 首次使用步骤和通用看板经验。
 
-在项目目录运行：
+## 本机启动
 
-```powershell
-python server.py
-```
-
-然后打开 `http://127.0.0.1:8765/`。扫描后数据保存在 `data/dashboard.json`。
+在项目目录运行 `python server.py`，然后打开 `http://127.0.0.1:8765/`。在左侧“邮箱连接设置”输入邮箱账号和客户端授权码，选择扫描范围并开始扫描。授权码不会写入项目文件。
 
 ## GitHub Pages
 
-GitHub 仓库的 Pages 发布目录应设置为 `docs/`。访问者只加载静态看板和 `docs/data/dashboard.json`，不会连接邮箱。
+仓库：`mikeyin2028/order-conversion-dashboard`  
+公开页面：[https://mikeyin2028.github.io/order-conversion-dashboard/](https://mikeyin2028.github.io/order-conversion-dashboard/)
 
-当前公开数据文件为空。后续应由本机管理端把经过清理的汇总数据发布到 `docs/data/dashboard.json`。不要复制 `data/dashboard.json` 到公开目录；本机记录包含用于去重的邮件标识和原始主题。
+Pages 从 `main` 分支的 `/docs` 发布。扫描后，本机保存完整解析记录，并将公开汇总推送到 `docs/data/dashboard.json`。公开数据不包含邮件主题或邮件标识。任何访问页面的人都能读取公开汇总。
 
-公开页面无访问登录。发布到 `docs/data/dashboard.json` 的内容可被访问该页面的人读取。
+## 凭据和数据安全
+
+- 不要上传根目录 `data/dashboard.json`。
+- 不要把网易邮箱授权码或 GitHub Token 写入源码、JSON、截图或聊天。
+- GitHub Token 由 Windows 用户环境变量 `GITHUB_TOKEN` 提供，限定到本仓库的 Contents 写入权限。
