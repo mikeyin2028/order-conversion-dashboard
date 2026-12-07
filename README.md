@@ -15,6 +15,8 @@
 
 在项目目录运行 `python server.py`，然后打开 `http://127.0.0.1:8765/`。在左侧“邮箱连接设置”输入邮箱账号和客户端授权码，选择扫描范围并开始扫描。授权码不会写入项目文件。
 
+如果页面提示 `Failed to fetch`，先确认本机服务仍在运行并刷新页面。如果提示 `扫描失败：OSError`，检查本机服务进程是否能访问外网和网易 IMAP SSL 端口 `imaphz.qiye.163.com:993`。受限的沙箱或代理环境可能阻断服务进程的外部连接；可关闭该服务，并从有网络权限的本机 PowerShell 在项目目录重新运行 `python server.py`。不需要把邮箱授权码写入配置文件。
+
 ## GitHub Pages
 
 仓库：`mikeyin2028/order-conversion-dashboard`  
